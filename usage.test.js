@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import { clean, loadUsage } from './usage.js';
 import { summarize, deteriorations } from './public/metrics.js';
 import { createApp } from './server.js';
+import { toCSV } from './public/export.js';
+
+test('CSV preserves zeros and leaves unknown measurements blank', () => {
+  const row = { date: '2026-10-19', service: 'a,"b"', region: 'west', requests: 20, errors: 0, p95_ms: null, cost_usd: null };
+  const lines = toCSV([row]).trimEnd().split('\r\n');
+  assert.equal(lines[0], 'date,service,region,requests,errors,p95_ms,cost_usd');
+  assert.equal(lines[1], '2026-10-19,"a,""b""",west,20,0,,');
+  assert.ok(toCSV([{ ...row, service: '=1+1' }]).includes("'=1+1"));
+});
+
+test('a filtered export contains only reported service-days', () => {
+  const rows = loadUsage().rows.filter(r => r.service === 'web-gateway' && r.date >= '2026-10-18');
+  const csv = toCSV(rows);
+  assert.equal(csv.trimEnd().split('\r\n').length, 13);
+  assert.doesNotMatch(csv, /2026-10-19|payments-api/);
+});
 
 test('conflicts prefer canonical spelling regardless of input order', () => {
   const row = { service: 'api', date: '2026-10-01', region: 'east', requests: 5, errors: 1, p95_ms: null, cost_usd: -2 };
@@ -41,5 +57,8 @@ test('HTTP serves cleaned data and only allowlisted files', async t => {
   assert.equal(notes.length, 6);
   assert.equal(summarize(rows).requests, 44229319);
   assert.equal((await get('/')).status, 200);
+  for (const path of ['/app.js', '/metrics.js', '/export.js']) {
+    assert.match((await get(path)).headers.get('content-type'), /javascript/);
+  }
   assert.equal((await get('/server.js')).status, 404);
 });

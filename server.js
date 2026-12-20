@@ -4,7 +4,8 @@ import { loadUsage } from './usage.js';
 
 const files = new Map([
   ['/', 'text/html'], ['/index.html', 'text/html'], ['/style.css', 'text/css'],
-  ['/app.js', 'text/javascript'], ['/metrics.js', 'text/javascript']
+  ['/app.js', 'text/javascript'], ['/metrics.js', 'text/javascript'],
+  ['/export.js', 'text/javascript']
 ]);
 
 export function createApp() {

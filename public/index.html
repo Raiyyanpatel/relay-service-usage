@@ -14,7 +14,9 @@
       <path fill="#2456ea" d="M0 22 9 8h6L6 22zm9 0L18 8h6l-9 14zm9 0 9-14 3 5-6 9z"/>
     </svg>
     <strong>Relay</strong><span class="subtitle">Operations</span>
-    <button id="notes" disabled>ⓘ &nbsp;Data notes</button>
+    <button id="notes" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 11v6m0-10v.5M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg>Data notes</button>
+    <button id="theme" aria-label="Dark mode" title="Toggle dark mode"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3 9.1 9.1 0 1 0 21 13Z"/></svg></button>
+    <button id="export" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Export CSV</button>
   </div>
 </header>
 <dialog aria-labelledby="notes-title">
@@ -28,6 +30,9 @@
     <div class="row filters">
       <h1>Service overview</h1>
       <select aria-label="Service"><option value="">All services</option></select>
+      <div class="ranges" role="group" aria-label="Last days of dataset">
+        <button data-days="7">7D</button><button data-days="14">14D</button><button data-days="30">30D</button>
+      </div>
       <div class="row dates">
         <input aria-label="From" type="date" id="from">–<input aria-label="Through" type="date" id="to">
       </div>
@@ -38,19 +43,27 @@
       <aside class="row">
         <span id="signal"></span><button id="focus">Inspect service →</button>
       </aside>
-      <section aria-label="Usage summary">
+      <div aria-label="Usage summary" role="group">
         <div class="metrics">
-          <button data-key="requests">Requests<strong></strong></button>
-          <button data-key="rate">Error rate<strong></strong></button>
-          <button data-key="cost">Known spend<strong></strong></button>
+          <button data-key="requests"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Requests</span><strong></strong><svg aria-hidden="true" class="spark" viewBox="0 0 100 42"></svg></button>
+          <button data-key="rate"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 17 10 10l4 4 7-8m-7 0h7v7"/></svg>Error rate</span><strong></strong><svg aria-hidden="true" class="spark" viewBox="0 0 100 42"></svg></button>
+          <button data-key="cost"><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2v20M18 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/></svg>Known spend</span><strong></strong><svg aria-hidden="true" class="spark" viewBox="0 0 100 42"></svg></button>
         </div>
+      </div>
+      <div class="charts">
+        <section id="trend">
         <div class="row bar"><h2 id="heading"></h2><output></output></div>
         <div id="plot">
           <svg aria-hidden="true"></svg>
           <input type="range" min="0" aria-label="Inspect day">
         </div>
         <div id="coverage"></div>
-      </section>
+        </section>
+        <section id="ranking">
+          <h2></h2>
+          <div id="leaders"></div>
+        </section>
+      </div>
       <section aria-label="Service breakdown">
         <div class="row bar">
           <h2>Services <span id="count"></span></h2>
@@ -58,7 +71,7 @@
         </div>
         <div class="scroll">
           <table>
-            <thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>Peak daily p95</th><th>Known spend</th><th>Days</th></tr></thead>
+            <thead><tr><th><button>Service</button></th><th><button>Requests</button></th><th><button>Errors</button></th><th><button>Error rate</button></th><th><button>Peak daily p95</button></th><th><button>Known spend</button></th><th><button>Days</button></th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
