@@ -1,5 +1,5 @@
-import { exportCSV } from './export.js';
-import { summarize, deteriorations } from './metrics.js';
+import { exportCSV } from './export.js?v=a3fbd7ec684d';
+import { summarize, deteriorations } from './metrics.js?v=1b930d0df7ab';
 
 const $ = selector => document.querySelector(selector);
 const service = $('select'), from = $('#from'), to = $('#to'), slider = $('#plot input');
@@ -263,7 +263,7 @@ function restore() {
 }
 
 async function start() {
-  const response = await fetch('./api/usage.json');
+  const response = await fetch('./api/usage.json?v=d148638747ef');
   if (!response.ok) throw Error('Usage unavailable');
   const data = await response.json();
   rows = data.rows;
