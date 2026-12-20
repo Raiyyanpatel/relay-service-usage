@@ -112,6 +112,7 @@ function render() {
   } else {
     $('#signal').textContent = !selected.length ? 'No readings for this selection.' :
       daily.length < 14 ? 'Select at least 14 days to compare weekly error rates.' :
+      service.value && daily.slice(-14).some(d => !d.complete) ? 'Missing readings in the last 14 days prevent a weekly comparison.' :
       'No increase of 0.5 percentage points or more among services with two complete weeks.';
   }
   for (const button of buttons) {
