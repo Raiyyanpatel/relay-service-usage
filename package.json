@@ -1,0 +1,12 @@
+{
+  "name": "relay-service-usage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node start.js",
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "engines": { "node": ">=20" }
+}
+
