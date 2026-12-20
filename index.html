@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay · Service overview</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="row wrap">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <path fill="#2456ea" d="M0 22 9 8h6L6 22zm9 0L18 8h6l-9 14zm9 0 9-14 3 5-6 9z"/>
+    </svg>
+    <strong>Relay</strong><span class="subtitle">Operations</span>
+    <button id="notes" disabled>ⓘ &nbsp;Data notes</button>
+  </div>
+</header>
+<dialog aria-labelledby="notes-title">
+  <h2 id="notes-title">Data notes</h2>
+  <ul></ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<main class="wrap">
+  <p role="status" id="message">Loading service usage…</p>
+  <div id="dashboard" hidden>
+    <div class="row filters">
+      <h1>Service overview</h1>
+      <select aria-label="Service"><option value="">All services</option></select>
+      <div class="row dates">
+        <input aria-label="From" type="date" id="from">–<input aria-label="Through" type="date" id="to">
+      </div>
+      <button id="reset">Reset</button>
+    </div>
+    <p id="invalid" role="alert" hidden>Choose a valid date range within the available dates.</p>
+    <div id="results">
+      <aside class="row">
+        <span id="signal"></span><button id="focus">Inspect service →</button>
+      </aside>
+      <section aria-label="Usage summary">
+        <div class="metrics">
+          <button data-key="requests">Requests<strong></strong></button>
+          <button data-key="rate">Error rate<strong></strong></button>
+          <button data-key="cost">Known spend<strong></strong></button>
+        </div>
+        <div class="row bar"><h2 id="heading"></h2><output></output></div>
+        <div id="plot">
+          <svg aria-hidden="true"></svg>
+          <input type="range" min="0" aria-label="Inspect day">
+        </div>
+        <div id="coverage"></div>
+      </section>
+      <section aria-label="Service breakdown">
+        <div class="row bar">
+          <h2>Services <span id="count"></span></h2>
+          <input id="search" type="search" aria-label="Search service table" placeholder="Search services">
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Service</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>Peak daily p95</th><th>Known spend</th><th>Days</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
